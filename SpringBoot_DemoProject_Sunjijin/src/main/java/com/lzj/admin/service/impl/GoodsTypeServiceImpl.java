@@ -28,4 +28,25 @@ import java.util.stream.Collectors;
 @Service
 public class GoodsTypeServiceImpl extends ServiceImpl<GoodsTypeMapper, GoodsType> implements GoodsTypeService {
 
+	@Override
+	public List<TreeDto> queryAllGoodsTypes(Integer typeId) {
+		QueryWrapper<GoodsType> wrapper = new QueryWrapper<>();
+	    wrapper.eq("state", 1);
+	    wrapper.orderByAsc("id");
+	    List<GoodsType> list = this.list(wrapper);
+
+	    List<TreeDto> result = new ArrayList<>();
+	    for (GoodsType gt : list) {
+	        TreeDto dto = new TreeDto();
+	        dto.setId(gt.getId());
+	        dto.setpId(gt.getpId() == null ? -1 : gt.getpId());
+	        dto.setName(gt.getName());
+	        if (typeId != null && typeId.equals(gt.getId())) {
+	            dto.setChecked(true);
+	        }
+	        result.add(dto);
+	    }
+	    return result;
+	}
+
 }

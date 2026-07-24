@@ -1,13 +1,13 @@
 package com.lzj.admin.mapper;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.lzj.admin.model.CountResultModel;
 import com.lzj.admin.pojo.PurchaseList;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.lzj.admin.query.PurchaseListQuery;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-
 import java.util.List;
 
 /**
@@ -17,5 +17,8 @@ import java.util.List;
  */
 @Mapper
 public interface PurchaseListMapper extends BaseMapper<PurchaseList> {
-
+	 String getNextPurchaseNumber();
+	 
+	  IPage<PurchaseList> purchaseList(IPage<PurchaseList> page,
+              @Param("purchaseListQuery") PurchaseListQuery purchaseListQuery);
 }

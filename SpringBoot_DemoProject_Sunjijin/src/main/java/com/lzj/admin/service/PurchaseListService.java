@@ -16,4 +16,10 @@ import java.util.Map;
 public interface PurchaseListService extends IService<PurchaseList> {
 	
 	String getNextPurchaseNumber();
+
+    void savePurchaseList(PurchaseList purchaseList, List<PurchaseListGoods> goodsList);
+
+    Map<String, Object> purchaseList(PurchaseListQuery query);
+
+    void deletePurchaseList(Integer id);
 }

@@ -7,8 +7,9 @@ import com.lzj.admin.query.GoodsQuery;
 import com.lzj.admin.service.GoodsService;
 import com.lzj.admin.service.GoodsTypeService;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -23,5 +24,19 @@ import java.util.Map;
 @Controller
 @RequestMapping("/goods")
 public class GoodsController {
+	@Autowired
+	private GoodsService goodsService;
+	
+	@RequestMapping("/toGoodsTypePage")
+	public String toGoodsTypePage(Integer typeId, Model model) {
+	    model.addAttribute("typeId", typeId);
+	    return "common/goodsType";  
+	}
 
+	@RequestMapping("/list")
+    @ResponseBody
+    public Map<String, Object> list(GoodsQuery goodsQuery) {
+        return goodsService.queryGoodsList(goodsQuery);
+    }
+	
 }

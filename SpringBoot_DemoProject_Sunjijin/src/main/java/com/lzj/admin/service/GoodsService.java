@@ -14,4 +14,5 @@ import java.util.Map;
  */
 public interface GoodsService extends IService<Goods> {
 
+	public Map<String, Object> queryGoodsList(GoodsQuery goodsQuery);
 }

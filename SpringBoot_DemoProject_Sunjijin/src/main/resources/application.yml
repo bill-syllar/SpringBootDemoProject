@@ -40,6 +40,14 @@ mybatis-plus:
   typeAliasesPackage : com.lzj.admin.**.pojo
   # 配置MyBatis数据返回类型别名（默认别名是类名）
   mapperLocations: classpath:mybatis/mapper/*.xml
+  global-config:
+    db-config:
+      id-type: input
+      insert-strategy: ignored
+      update-strategy: ignored
+      select-strategy: ignored
+  configuration:
+    jdbc-type-for-null: 'NULL' 
 
 #  configLocation: classpath:mybatis/mybatis-config.xml
 

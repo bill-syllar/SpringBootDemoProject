@@ -2,6 +2,7 @@ package com.lzj.admin.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.FieldStrategy;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.time.LocalDateTime;
@@ -38,6 +39,7 @@ public class ReturnList implements Serializable {
     private Float amountPayable;
 
     @ApiModelProperty(value = "备注")
+    @TableField(insertStrategy = FieldStrategy.IGNORED)
     private String remarks;
 
     @ApiModelProperty(value = "退货日期")
