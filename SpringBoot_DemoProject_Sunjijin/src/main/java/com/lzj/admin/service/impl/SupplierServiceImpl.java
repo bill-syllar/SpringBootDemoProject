@@ -27,4 +27,11 @@ import java.util.Map;
 @Service
 public class SupplierServiceImpl extends ServiceImpl<SupplierMapper, Supplier> implements SupplierService {
 
+	@Override
+	public List<Supplier> listAvailableSuppliers() {
+		// this.list() 是父类 ServiceImpl 提供的方法，会自动调用 BaseMapper 的 selectList
+        // new QueryWrapper<Supplier>().eq("is_del", 0) 构造查询条件：WHERE is_del = 0
+		return this.list(new QueryWrapper<Supplier>().eq("is_del", 0));
+	}
+
 }

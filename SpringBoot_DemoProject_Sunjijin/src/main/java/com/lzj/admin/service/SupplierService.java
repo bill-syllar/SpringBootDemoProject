@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.lzj.admin.pojo.Supplier;
 import com.lzj.admin.query.SupplierQuery;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -12,5 +13,7 @@ import java.util.Map;
  * @date 2022/1/19 13:59
  */
 public interface SupplierService extends IService<Supplier> {
+	
+	List<Supplier> listAvailableSuppliers();
 
 }

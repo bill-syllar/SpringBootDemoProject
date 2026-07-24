@@ -2,6 +2,7 @@ package com.lzj.admin.pojo;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
 import io.swagger.annotations.ApiModel;
@@ -23,7 +24,7 @@ public class Supplier implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "主键")
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.INPUT)
     private Integer id;
 
     @ApiModelProperty(value = "联系地址")
@@ -35,6 +36,7 @@ public class Supplier implements Serializable {
     @ApiModelProperty(value = "供应商名称")
     private String name;
 
+    @TableField("\"number\"") 
     @ApiModelProperty(value = "联系电话")
     private String number;
 
