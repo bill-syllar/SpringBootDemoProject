@@ -7,6 +7,7 @@ public class TreeDto {
     private Integer pId;
     private String name;
     private Boolean checked=false;
+    private Boolean open;
 
     public Integer getId() {
         return id;
@@ -39,4 +40,13 @@ public class TreeDto {
     public void setChecked(Boolean checked) {
         this.checked = checked;
     }
+
+	public Boolean getOpen() {
+		return open;
+	}
+
+	public void setOpen(Boolean open) {
+		this.open = open;
+	}       
+    
 }

@@ -12,20 +12,24 @@ layui.use(['element','table','layer'],function(){
         url:ctx+"/goodsType/queryAllGoodsTypes",
         dataType:"json",
         success:function (data) {
+        	 // console.log("zTree 收到的数据：", JSON.stringify(data));
             // zTree 的参数配置，深入使用请参考 API 文档（setting 配置详解）
-            var setting = {
-                data: {
-                    simpleData: {
-                        enable: true
-                    }
-                },
-                view:{
-                    showLine: false
-                },
-                callback: {
-                    onClick: zTreeOnClick
-                }
-            };
+        	var setting = {
+        		    data: {
+        		        simpleData: {
+        		            enable: true,
+        		            idKey: "id",      // 明确指定 id 字段名
+        		            pIdKey: "pId",    // 明确指定 父id 字段名
+        		            rootPId: -1       // 根节点的父 id 值
+        		        }
+        		    },
+        		    view: {
+        		        showLine: false
+        		    },
+        		    callback: {
+        		        onClick: zTreeOnClick
+        		    }
+        		};
             $.fn.zTree.init($("#goodsTypeTree"), setting, data);
         }
     })
@@ -160,6 +164,5 @@ layui.use(['element','table','layer'],function(){
             content : url
         });
     }
-
 
 });

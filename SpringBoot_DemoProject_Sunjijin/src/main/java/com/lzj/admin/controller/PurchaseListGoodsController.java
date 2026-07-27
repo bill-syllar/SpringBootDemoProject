@@ -20,5 +20,14 @@ import java.util.Map;
 @Controller
 @RequestMapping("/purchaseListGoods")
 public class PurchaseListGoodsController {
+	
+	@Resource
+	private PurchaseListGoodsService purchaseListGoodsService;
+	
+	@RequestMapping("list")
+	@ResponseBody
+	public Map<String, Object> purchaseListGoodsList(PurchaseListGoodsQuery purchaseListGoodsQuery) {
+		return purchaseListGoodsService.purchaseListGoodsList(purchaseListGoodsQuery);
+	}
 
 }

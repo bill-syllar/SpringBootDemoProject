@@ -30,8 +30,7 @@ public class GoodsTypeServiceImpl extends ServiceImpl<GoodsTypeMapper, GoodsType
 
 	@Override
 	public List<TreeDto> queryAllGoodsTypes(Integer typeId) {
-		QueryWrapper<GoodsType> wrapper = new QueryWrapper<>();
-	    wrapper.eq("state", 1);
+	    QueryWrapper<GoodsType> wrapper = new QueryWrapper<>();
 	    wrapper.orderByAsc("id");
 	    List<GoodsType> list = this.list(wrapper);
 
@@ -43,10 +42,27 @@ public class GoodsTypeServiceImpl extends ServiceImpl<GoodsTypeMapper, GoodsType
 	        dto.setName(gt.getName());
 	        if (typeId != null && typeId.equals(gt.getId())) {
 	            dto.setChecked(true);
+	            dto.setOpen(true);  // 让选中的节点自动展开
 	        }
 	        result.add(dto);
 	    }
+	    
+//	    System.out.println("数据库返回的记录数：" + list.size());
+//	    for (GoodsType gt : list) {
+//	        System.out.println("id=" + gt.getId() + ", name=" + gt.getName() + ", state=" + gt.getState());
+//	    }
 	    return result;
 	}
 
+	@Override
+	public void saveGoodsType(GoodsType goodsType) {
+		// 新增的子类别都是子节点
+		goodsType.setState(0);  
+	    if (StringUtils.isBlank(goodsType.getIcon())) {
+	    	 // 默认图标
+	        goodsType.setIcon("icon-folder"); 
+	    }
+	    this.save(goodsType);
+		
+	}
 }

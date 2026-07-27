@@ -1,5 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.lzj.admin.mapper.GoodsMapper">
-
+	<select id="queryStockList"
+		resultType="com.lzj.admin.pojo.Goods">
+		SELECT
+		g.id,
+		g.code,
+		g.name,
+		g.model,
+		g.producer,
+		g.inventory_quantity AS inventoryQuantity,
+		g.last_purchasing_price AS lastPurchasingPrice,
+		g.purchasing_price AS purchasingPrice,
+		g.selling_price AS sellingPrice,
+		gu.name AS unitName,   <!-- 从单位表取名称 -->
+		g.type_id AS typeId,
+		g.state,
+		g.is_del AS isDel,
+		gt.name AS typeName,
+		NVL(SUM(slg.num), 0) AS saleTotal
+		FROM t_goods g
+		LEFT JOIN t_goods_type gt ON g.type_id = gt.id
+		LEFT JOIN t_goods_unit gu ON g.unit = gu.id   <!-- 关联单位表 -->
+		LEFT JOIN t_sale_list_goods slg ON g.id = slg.goods_id
+		WHERE g.is_del = 0
+		<if test="goodsName != null and goodsName != ''">
+			AND g.name LIKE '%' || #{goodsName} || '%'
+		</if>
+		<if test="typeIds != null and typeIds.size() > 0">
+			AND g.type_id IN
+			<foreach collection="typeIds" item="typeId" open="("
+				separator="," close=")">
+				#{typeId}
+			</foreach>
+		</if>
+		GROUP BY g.id, g.code, g.name, g.model, g.producer,
+		g.inventory_quantity, g.last_purchasing_price,
+		g.purchasing_price, g.selling_price,
+		gu.name, g.type_id, g.state, g.is_del, gt.name
+		ORDER BY g.id DESC
+	</select>
 </mapper>

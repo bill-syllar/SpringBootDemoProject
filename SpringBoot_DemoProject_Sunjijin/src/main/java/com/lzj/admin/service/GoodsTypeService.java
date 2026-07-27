@@ -15,4 +15,6 @@ import java.util.Map;
 public interface GoodsTypeService extends IService<GoodsType> {
 
 	public List<TreeDto> queryAllGoodsTypes(Integer typeId);
+	
+	 void saveGoodsType(GoodsType goodsType);
 }

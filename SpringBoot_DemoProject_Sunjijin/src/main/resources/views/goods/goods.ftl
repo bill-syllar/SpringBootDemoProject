@@ -78,6 +78,6 @@
 	</div>
 </div>
 
-<script type="text/javascript" src="${ctx.contextPath}/js/common/goods.js"></script>
+<script type="text/javascript" src="${ctx.contextPath}/js/goods/goods.js"></script>
 </body>
 </html>

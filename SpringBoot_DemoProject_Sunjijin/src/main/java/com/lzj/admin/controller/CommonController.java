@@ -117,7 +117,7 @@ public class CommonController {
 	@RequestMapping("stockList")
 	@ResponseBody
 	public Map<String, Object> stockLick(GoodsQuery goodsQuery) {
-		return null;
+		return goodsService.stockList(goodsQuery);
 	}
 
 	/**

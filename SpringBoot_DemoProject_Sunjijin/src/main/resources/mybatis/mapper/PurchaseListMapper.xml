@@ -3,33 +3,35 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.lzj.admin.mapper.PurchaseListMapper">
 
-    <resultMap id="BaseResultMap" type="com.lzj.admin.pojo.PurchaseList">
-        <id column="id" property="id" />
-        <result column="amount_paid" property="amountPaid" />
-        <result column="amount_payable" property="amountPayable" />
-        <result column="remarks" property="remarks" />
-        <result column="purchase_date" property="purchaseDate" />
-        <result column="purchase_number" property="purchaseNumber" />
-        <result column="state" property="state" />
-        <result column="supplier_id" property="supplierId" />
-        <result column="user_id" property="userId" />
-    </resultMap>
+	<resultMap id="BaseResultMap"
+		type="com.lzj.admin.pojo.PurchaseList">
+		<id column="id" property="id" />
+		<result column="amount_paid" property="amountPaid" />
+		<result column="amount_payable" property="amountPayable" />
+		<result column="remarks" property="remarks" />
+		<result column="purchase_date" property="purchaseDate" />
+		<result column="purchase_number" property="purchaseNumber" />
+		<result column="state" property="state" />
+		<result column="supplier_id" property="supplierId" />
+		<result column="user_id" property="userId" />
+	</resultMap>
 
-    <sql id="Base_Column_List">
-        id, amount_paid, amount_payable, remarks, purchase_date, purchase_number,
-        state, supplier_id, user_id
-    </sql>
+	<sql id="Base_Column_List">
+		id, amount_paid, amount_payable, remarks, purchase_date, purchase_number,
+		state, supplier_id, user_id
+	</sql>
 
-    <select id="getNextPurchaseNumber" resultType="java.lang.String">
+	<select id="getNextPurchaseNumber" resultType="java.lang.String">
         <![CDATA[
         SELECT MAX(purchase_number) AS purchaseNumber
         FROM t_purchase_list
         WHERE purchase_date >= TRUNC(SYSDATE)
           AND purchase_date < TRUNC(SYSDATE + 1)
         ]]>
-    </select>
+	</select>
 
-    <select id="purchaseList" resultType="com.lzj.admin.pojo.PurchaseList">
+	<select id="purchaseList"
+		resultType="com.lzj.admin.pojo.PurchaseList">
         <![CDATA[
         SELECT
             tl.*,
@@ -41,24 +43,26 @@
         LEFT JOIN t_supplier s ON tl.supplier_id = s.id
         WHERE 1=1
         ]]>
-        <if test="null != purchaseListQuery.purchaseNumber and purchaseListQuery.purchaseNumber != '' ">
-            AND tl.purchase_number = #{purchaseListQuery.purchaseNumber}
-        </if>
-        <if test="null != purchaseListQuery.supplierId and purchaseListQuery.supplierId != 0">
-            AND tl.supplier_id = #{purchaseListQuery.supplierId}
-        </if>
-        <if test="null != purchaseListQuery.state">
-            AND tl.state = #{purchaseListQuery.state}
-        </if>
-        <if test="null != purchaseListQuery.startDate and purchaseListQuery.startDate != '' ">
-            <![CDATA[ AND tl.purchase_date >= #{purchaseListQuery.startDate} ]]>
-        </if>
-        <if test="null != purchaseListQuery.endDate and purchaseListQuery.endDate != '' ">
-            <![CDATA[ AND tl.purchase_date <= #{purchaseListQuery.endDate} ]]>
-        </if>
+		<if
+			test="null != purchaseListQuery.purchaseNumber and purchaseListQuery.purchaseNumber != '' ">
+			AND tl.purchase_number = #{purchaseListQuery.purchaseNumber}
+		</if>
+		<if
+			test="null != purchaseListQuery.supplierId and purchaseListQuery.supplierId != 0">
+			AND tl.supplier_id = #{purchaseListQuery.supplierId}
+		</if>
+		<if test="null != purchaseListQuery.state">
+			AND tl.state = #{purchaseListQuery.state}
+		</if>
+		<if test="null != purchaseListQuery.startDate and purchaseListQuery.startDate != '' ">
+		    <![CDATA[ AND tl.purchase_date >= TO_DATE(#{purchaseListQuery.startDate}, 'YYYY-MM-DD') ]]>
+		</if>
+		<if test="null != purchaseListQuery.endDate and purchaseListQuery.endDate != '' ">
+		    <![CDATA[ AND tl.purchase_date < TO_DATE(#{purchaseListQuery.endDate}, 'YYYY-MM-DD') + 1 ]]>
+		</if>
         <![CDATA[
         ORDER BY tl.id DESC
         ]]>
-    </select>
+	</select>
 
 </mapper>

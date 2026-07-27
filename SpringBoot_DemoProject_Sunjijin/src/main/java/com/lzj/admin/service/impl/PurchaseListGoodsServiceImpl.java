@@ -24,4 +24,15 @@ import java.util.Map;
 @Service
 public class PurchaseListGoodsServiceImpl extends ServiceImpl<PurchaseListGoodsMapper, PurchaseListGoods> implements PurchaseListGoodsService {
 
+	@Override
+	public Map<String, Object> purchaseListGoodsList(PurchaseListGoodsQuery purchaseListGoodsQuery) {
+		IPage<PurchaseListGoods> page = new Page<PurchaseListGoods>(purchaseListGoodsQuery.getPage(), purchaseListGoodsQuery.getLimit());
+		QueryWrapper<PurchaseListGoods> queryWrapper = new QueryWrapper<PurchaseListGoods>();
+		if (null != purchaseListGoodsQuery.getPurchaseListId()) {
+			queryWrapper.eq("PURCHASE_LIST_ID", purchaseListGoodsQuery.getPurchaseListId());
+		}
+		page = this.baseMapper.selectPage(page, queryWrapper);
+		return PageResultUtil.setResult(page.getTotal(), page.getRecords());
+	}
+
 }
