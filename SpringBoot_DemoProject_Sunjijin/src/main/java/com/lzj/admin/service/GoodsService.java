@@ -27,4 +27,10 @@ public interface GoodsService extends IService<Goods> {
 	void saveGoods(Goods goods);
 
 	void deleteGoods(Integer id);
+
+	Map<String, Object> listAlarm(GoodsQuery goodsQuery);
+
+	Map<String, Object> listByInventoryZero(GoodsQuery goodsQuery);
+
+	Map<String, Object> listByInventoryHas(GoodsQuery goodsQuery);
 }

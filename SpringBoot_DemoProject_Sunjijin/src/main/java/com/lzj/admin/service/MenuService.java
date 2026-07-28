@@ -9,11 +9,19 @@ import io.swagger.models.auth.In;
 import javax.lang.model.type.IntersectionType;
 import java.util.List;
 import java.util.Map;
+
 /**
  * 菜单表服务类
+ * 
  * @author TianTian
  * @date 2022/1/19 13:57
  */
 public interface MenuService extends IService<Menu> {
+	Map<String, Object> menuList();
 
+	void saveMenu(Menu menu);
+
+	void updateMenu(Menu menu);
+
+	void deleteMenu(Integer id);
 }

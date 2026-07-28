@@ -2,6 +2,7 @@ package com.lzj.admin.config.security;
 
 import com.lzj.admin.config.ClassPathTldsLoader;
 import com.lzj.admin.filter.CaptchaCodeFilter;
+import com.lzj.admin.mapper.UserRoleMapper;
 import com.lzj.admin.pojo.User;
 import com.lzj.admin.service.RbacService;
 import com.lzj.admin.service.UserService;
@@ -25,6 +26,9 @@ import org.springframework.security.web.authentication.rememberme.JdbcTokenRepos
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
 
 import javax.sql.DataSource;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -57,6 +61,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     private PersistentTokenRepository persistentTokenRepository;
     @Autowired
     private RbacService rbacService;
+    @Autowired
+    private UserRoleMapper userRoleMapper;
 
 
     /**
@@ -134,9 +140,21 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         return new UserDetailsService() {
             @Override
             public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-                User userDetails = (User) userService.findForName(username);
+                User userDetails = (User) userService.findForName(username);               
                 List<String> roleNames = rbacService.findRoleByUserName(username);
                 List<String> ai = rbacService.findAuthoritiesByRoleName(roleNames);
+             // 临时写死 admin 权限，用 new ArrayList 包装，确保可变
+//                if ("admin".equals(username)) {
+//                    roleNames = new ArrayList<>(Arrays.asList("管理员"));
+//                    ai = new ArrayList<>(Arrays.asList("10", "1010", "1020", "1030"));
+//                } else {
+//                    List<String> dbRoles = userRoleMapper.findRoleByUserName(username);
+//                    List<String> dbAuths = rbacService.findAuthoritiesByRoleName(dbRoles);
+//                    roleNames = dbRoles != null ? new ArrayList<>(dbRoles) : new ArrayList<>();
+//                    ai = dbAuths != null ? new ArrayList<>(dbAuths) : new ArrayList<>();
+//                }
+                System.out.println("【调试】角色名/ID列表: " + roleNames);
+                System.out.println("【调试】查到的acl_value: " + ai);
                 roleNames = roleNames.stream().map(role-> "ROLE_"+role).collect(Collectors.toList());
                 ai.addAll(roleNames);
                 userDetails.setAuthorities(AuthorityUtils.commaSeparatedStringToAuthorityList(String.join(",",ai)));

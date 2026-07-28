@@ -6,7 +6,7 @@ spring:
    datasource:
       driver-class-name: oracle.jdbc.driver.OracleDriver
       url: jdbc:oracle:thin:@127.0.0.1:1521:orcl
-      username: goods
+      username: GOODS
       password: 123456
       hikari:
         # 连接池名

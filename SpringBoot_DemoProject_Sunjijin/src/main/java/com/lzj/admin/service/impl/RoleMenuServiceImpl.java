@@ -22,9 +22,12 @@ public class RoleMenuServiceImpl extends ServiceImpl<RoleMenuMapper, RoleMenu> i
 
   @Override
   public List<String> findAuthoritiesByRoleName(List<String> roleName) {
+	  System.out.println("【调试】RoleMenuService 收到角色: " + roleName);
       if (roleName.isEmpty()) {
           return roleName;
       }
-      return this.baseMapper.findAuthoritiesByRoleName(roleName);
+      List<String> result = this.baseMapper.findAuthoritiesByRoleName(roleName);
+      System.out.println("【调试】RoleMenuService 查到权限: " + result);
+      return result;
   }
 }

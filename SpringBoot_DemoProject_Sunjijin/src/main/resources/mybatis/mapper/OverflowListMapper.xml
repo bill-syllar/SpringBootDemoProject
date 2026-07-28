@@ -15,25 +15,33 @@
     <sql id="Base_Column_List">
         id, overflow_date, overflow_number, remarks, user_id
     </sql>
-    <select id="getOverflowNumber" resultType="java.lang.String">
-        select max(overflow_number) as overflowNumber
-        from t_overflow_list
-        where to_days(overflow_date) = to_days(now())
-    </select>
-    <select id="overFlowList" resultType="com.lzj.admin.pojo.OverflowList">
-        select
-            dl.*,
-            u.user_name as userName
-        from t_overflow_list dl
-        left join t_user u on dl.user_id = u.id
-        <where>
-            <if test="null != overFlowListQuery.startDate and overFlowListQuery.startDate !='' ">
-                and overflow_date &gt;= #{overFlowListQuery.startDate}
-            </if>
-            <if test="null !=overFlowListQuery.endDate and overFlowListQuery.endDate !='' ">
-                and overflow_date &lt;= #{overFlowListQuery.endDate}
-            </if>
-        </where>
-    </select>
+	<select id="getOverflowNumber" resultType="java.lang.String">
+	    <![CDATA[
+	    SELECT MAX(overflow_number) AS overflowNumber
+	    FROM t_overflow_list
+	    WHERE overflow_date >= TRUNC(SYSDATE)
+	      AND overflow_date < TRUNC(SYSDATE + 1)
+	    ]]>
+	</select>
+	<select id="overFlowList"
+		resultType="com.lzj.admin.pojo.OverflowList">
+		select
+		dl.*,
+		u.user_name as userName
+		from t_overflow_list dl
+		left join t_user u on dl.user_id = u.id
+		<where>
+			<if
+				test="null != overFlowListQuery.startDate and overFlowListQuery.startDate != '' ">
+				AND dl.overflow_date &gt;= TO_DATE(#{overFlowListQuery.startDate},
+				'YYYY-MM-DD')
+			</if>
+			<if
+				test="null != overFlowListQuery.endDate and overFlowListQuery.endDate != '' ">
+				AND dl.overflow_date &lt; TO_DATE(#{overFlowListQuery.endDate},
+				'YYYY-MM-DD') + 1
+			</if>
+		</where>
+	</select>
 
 </mapper>

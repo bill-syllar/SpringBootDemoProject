@@ -7,15 +7,18 @@ import com.lzj.admin.service.UserRoleService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
 /**
  * 用户角色表服务类
+ * 
  * @author TianTian
  * @date 2022/1/19 14:43
  */
 @Service
-public class userRoleServiceImpl extends ServiceImpl<UserRoleMapper, UserRole> implements UserRoleService{
-    @Override
-    public List<String> findRoleByUserName(String userName) {
-       return this.baseMapper.findRoleByUserName(userName);
-    }
+public class UserRoleServiceImpl extends ServiceImpl<UserRoleMapper, UserRole> implements UserRoleService {
+	@Override
+	public List<String> findRoleByUserName(String userName) {
+		System.out.println("【调试】Service 收到的参数: '" + userName + "'");
+		return this.baseMapper.findRoleByUserName(userName);
+	}
 }

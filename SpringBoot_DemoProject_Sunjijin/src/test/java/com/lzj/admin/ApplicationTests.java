@@ -10,6 +10,7 @@ import com.lzj.admin.pojo.Role;
 import com.lzj.admin.pojo.RoleMenu;
 import com.lzj.admin.pojo.User;
 import com.lzj.admin.service.PurchaseListService;
+import com.lzj.admin.service.RbacService;
 import com.lzj.admin.service.RoleMenuService;
 import com.lzj.admin.service.RoleService;
 import com.lzj.admin.service.impl.PurchaseListServiceImpl;
@@ -104,52 +105,64 @@ class ApplicationTests extends ServiceImpl<RoleMenuMapper, RoleMenu> {
 //    public void queryAllMenuTest() {
 //        List<TreeDto> treeDtos = this.menuMapper.queryAllMenu();
 //        System.out.println(treeDtos);
-//    }
+////    }
+//    @Autowired
+//    private RoleMenuServiceImpl roleMenuService;
+//
+//    @Autowired
+//    private PurchaseListService purchaseListService;
+//    @Test
+//    public void arrayListTest() {
+//        List<String> strings = new ArrayList<>();
+//
+//        List<String> Ai =this.roleMenuService.findAuthoritiesByRoleName(strings);
+//        for (String i:Ai
+//             ) {
+//            System.out.println(i);
+//
+//        }
+//        }
+//        @Autowired
+//        private PasswordEncoder passwordEncoder;
+//        @Test
+//        public void encodeTest(){
+//            String encode = passwordEncoder.encode("123456");
+//            boolean matches = passwordEncoder.matches("123456", "$2a$10$hXGeVoEokYspdLD8HNKPL.Ta/E12emjEW/GYJkWd/BZTsA8HWdKzW");
+//            System.out.println(matches);
+////            String s="/"+request.getContextPath()+"MyHome.html";
+////            String s2=request.getRequestURL()+"MyHome.html";
+//        }
+//        @Test
+//        public void testt(){
+//            PurchaseList purchaseList = this.purchaseListMapper.selectById(29);
+//            System.out.println(purchaseList);
+//            Date date = new Date("Wed Jan 21 00:00:00 CST 2022");
+//            purchaseList.setId(99);
+//            purchaseList.setPurchaseDate(date);
+//            SimpleDateFormat formatter= new SimpleDateFormat("yyyy-MM-dd");
+//            Date date1 = new Date(System.currentTimeMillis());
+//            System.out.println(formatter.format(date));
+//            int i = formatter.format(purchaseList.getPurchaseDate()).compareTo(formatter.format(date1));
+//            System.out.println(i);
+//
+//
+//        }
+//        @Test
+//        public void testtt(){
+//            String nextPurchaseNumber = purchaseListService.getNextPurchaseNumber();
+//            System.out.println(nextPurchaseNumber);
+//        }
+    
     @Autowired
-    private RoleMenuServiceImpl roleMenuService;
+    private RbacService rbacService;
 
-    @Autowired
-    private PurchaseListService purchaseListService;
     @Test
-    public void arrayListTest() {
-        List<String> strings = new ArrayList<>();
-
-        List<String> Ai =this.roleMenuService.findAuthoritiesByRoleName(strings);
-        for (String i:Ai
-             ) {
-            System.out.println(i);
-
-        }
-        }
-        @Autowired
-        private PasswordEncoder passwordEncoder;
-        @Test
-        public void encodeTest(){
-            String encode = passwordEncoder.encode("123456");
-            boolean matches = passwordEncoder.matches("123456", "$2a$10$hXGeVoEokYspdLD8HNKPL.Ta/E12emjEW/GYJkWd/BZTsA8HWdKzW");
-            System.out.println(matches);
-//            String s="/"+request.getContextPath()+"MyHome.html";
-//            String s2=request.getRequestURL()+"MyHome.html";
-        }
-        @Test
-        public void testt(){
-            PurchaseList purchaseList = this.purchaseListMapper.selectById(29);
-            System.out.println(purchaseList);
-            Date date = new Date("Wed Jan 21 00:00:00 CST 2022");
-            purchaseList.setId(99);
-            purchaseList.setPurchaseDate(date);
-            SimpleDateFormat formatter= new SimpleDateFormat("yyyy-MM-dd");
-            Date date1 = new Date(System.currentTimeMillis());
-            System.out.println(formatter.format(date));
-            int i = formatter.format(purchaseList.getPurchaseDate()).compareTo(formatter.format(date1));
-            System.out.println(i);
-
-
-        }
-        @Test
-        public void testtt(){
-            String nextPurchaseNumber = purchaseListService.getNextPurchaseNumber();
-            System.out.println(nextPurchaseNumber);
-        }
+    public void testAuth() {
+        List<String> roles = rbacService.findRoleByUserName("admin");
+        System.out.println("角色: " + roles); // 应该输出 [管理员]
+        
+        List<String> auths = rbacService.findAuthoritiesByRoleName(roles);
+        System.out.println("权限: " + auths); // 必须包含 10，否则前端不显示
+    }
 
 }

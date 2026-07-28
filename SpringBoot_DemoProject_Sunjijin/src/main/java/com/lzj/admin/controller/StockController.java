@@ -43,7 +43,7 @@ public class StockController {
     public Map<String,Object> listNoInventoryQuantity(GoodsQuery goodsQuery){
         goodsQuery.setType(1);
         //return goodsService.goodsList(goodsQuery);
-        return null;
+        return goodsService.listByInventoryZero(goodsQuery);
     }
 
     /**
@@ -56,7 +56,7 @@ public class StockController {
     public Map<String,Object> listHasInventoryQuantity(GoodsQuery goodsQuery){
         goodsQuery.setType(2);
 //        return goodsService.goodsList(goodsQuery);
-        return null;
+        return goodsService.listByInventoryHas(goodsQuery);
     }
 
 

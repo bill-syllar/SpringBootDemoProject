@@ -150,7 +150,7 @@ public class CommonController {
 	@ResponseBody
 	public Map<String, Object> listAlarm(GoodsQuery goodsQuery) {
 		goodsQuery.setType(3);
-		return null;
+		return goodsService.listAlarm(goodsQuery);
 	}
 
 }
